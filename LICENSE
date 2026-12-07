@@ -25,6 +25,3 @@ SOFTWARE.
 Not covered by this licence: the SwissMicros logo (src/logo.ts), © SwissMicros
 GmbH, all rights reserved. It is a trademark; a model app of SwissMicros' may
 show it, anything else needs SwissMicros' permission.
-
-Third-party code used at run time: gifenc 1.0.3 (MIT, © Matt DesLauriers), the
-Record button's GIF encoder.

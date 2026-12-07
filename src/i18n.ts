@@ -36,6 +36,12 @@ export function registerCatalogues(cats: Catalogues): void {
   if (!state.extra.includes(cats)) state.extra.push(cats);
 }
 
+/** For tests: forgets every registered catalogue. */
+export function resetCatalogues(): void { state.extra = []; }
+
+/** For tests: how many catalogues are registered. */
+export const catalogueCount = (): number => state.extra.length;
+
 /** The languages this page offers. */
 export const allowedLangs = (): readonly Lang[] => state.langs;
 

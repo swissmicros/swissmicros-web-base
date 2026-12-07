@@ -7,11 +7,12 @@ import { afterEach, describe, expect, it } from 'vitest';
 import de from '../i18n/de.json' with { type: 'json' };
 import en from '../i18n/en.json' with { type: 'json' };
 import fr from '../i18n/fr.json' with { type: 'json' };
-import { applyI18n, BASE_STRINGS, configureI18n, registerCatalogues, currentLang, pickLang, setLang, t, translate, type Catalogues } from '../src/i18n.js';
+import { applyI18n, BASE_STRINGS, configureI18n, registerCatalogues, resetCatalogues, catalogueCount, currentLang, pickLang, setLang, t, translate, type Catalogues } from '../src/i18n.js';
 
 const allowed = ['en', 'de', 'fr'];
 
 afterEach(() => {
+  resetCatalogues();
   localStorage.clear();
   configureI18n({ strings: {}, lang: undefined as unknown as string, storageKey: 'web-lang' });
 });
@@ -23,17 +24,17 @@ describe('pickLang', () => {
     expect(pickLang({ query: null, stored: null, nav: ['it-IT', 'fr-CH'], allowed })).toBe('fr');
     expect(pickLang({ query: 'xx', stored: 'yy', nav: ['it'], allowed })).toBe('en');
   });
-  it('only a language the model offers', () => {
+  it('only a language the app offers', () => {
     expect(pickLang({ query: 'de', stored: null, nav: [], allowed: ['en'] })).toBe('en');
     expect(pickLang({ query: null, stored: null, nav: [], allowed: ['de', 'fr'] })).toBe('de');
   });
 });
 
 describe('translate', () => {
-  const cats: Catalogues[] = [{ en: { a: 'model A', b: 'Hi {name}' }, de: { a: 'Modell A' } }, { en: { a: 'shell A', c: 'shell C' }, de: { c: 'Shell C' } }];
-  it('the model first, then the shell, then English, then the key', () => {
-    expect(translate(cats, 'de', 'a')).toBe('Modell A');
-    expect(translate(cats, 'de', 'c')).toBe('Shell C');
+  const cats: Catalogues[] = [{ en: { a: 'app A', b: 'Hi {name}' }, de: { a: 'App A' } }, { en: { a: 'base A', c: 'base C' }, de: { c: 'Base C' } }];
+  it('the app first, then the base, then English, then the key', () => {
+    expect(translate(cats, 'de', 'a')).toBe('App A');
+    expect(translate(cats, 'de', 'c')).toBe('Base C');
     expect(translate(cats, 'de', 'b', { name: 'x' })).toBe('Hi x');
     expect(translate(cats, 'de', 'nope')).toBe('nope');
   });
@@ -61,15 +62,12 @@ describe('the page', () => {
     expect(t('lang.label')).toBe(BASE_STRINGS.en!['lang.label']);
   });
   it('registering the same catalogue twice adds it once', () => {
-    const a: Catalogues = { en: { 'x.both': 'A', 'x.a': 'A' } };
-    const b: Catalogues = { en: { 'x.both': 'B', 'x.b': 'B' } };
-    configureI18n({ lang: 'en' });
+    const a: Catalogues = { en: { 'x.a': 'A' } };
     registerCatalogues(a);
-    registerCatalogues(b);
+    registerCatalogues({ en: { 'x.b': 'B' } });
     registerCatalogues(a);
-    expect(t('x.both')).toBe('A');
+    expect(catalogueCount()).toBe(2);
     expect(t('x.a')).toBe('A');
-    expect(t('x.b')).toBe('B');
   });
   it('applyI18n fills text and attributes', () => {
     configureI18n({ lang: 'en' });
@@ -99,7 +97,7 @@ describe('the catalogues', () => {
       }
     }
   });
-  it('name no model', () => {
+  it('name no app', () => {
     for (const cat of [en, de, fr]) for (const [k, v] of Object.entries(cat)) expect(v, k).not.toMatch(/\b(DM\d+\w*|HP\s?\d+|R47|REA48)\b/);
   });
 });
