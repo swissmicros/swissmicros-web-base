@@ -38,14 +38,14 @@ export function kept(key: string): ThemeChoice {
 }
 
 /** The theme in effect now: the forced one, else the OS's. */
-export function effectiveTheme(doc: Document = document): 'light' | 'dark' {
+export function effectiveTheme(doc: Document = document): Theme {
   const forced = doc.documentElement.getAttribute('data-theme');
   if (forced === 'light' || forced === 'dark') return forced;
   return doc.defaultView?.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
 /** Calls fn after every change of the theme in effect (the switch, or the OS's while on "system"); returns the undo. */
-export function onThemeChange(fn: (theme: 'light' | 'dark') => void, doc: Document = document): () => void {
+export function onThemeChange(fn: (theme: Theme) => void, doc: Document = document): () => void {
   const win = doc.defaultView;
   if (!win) return () => {};
   const run = (): void => fn(effectiveTheme(doc));

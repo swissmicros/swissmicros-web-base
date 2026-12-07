@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // SPDX-License-Identifier: MIT
-// Ported from the swissmicros-calc-web shell (test/theme.test.ts).
+// Copyright © 2026 SwissMicros GmbH
 // Ported from the swissmicros-calc-web shell (test/theme.test.ts).
 //
 // The light / dark switch (src/theme.ts), on a neutral storage key: an app keeps its own.
@@ -18,7 +18,16 @@ beforeEach(() => {
   document.body.innerHTML = '<div id="theme-host"></div>';
   host = document.getElementById("theme-host")!;
 });
-afterEach(() => vi.restoreAllMocks());
+const listening: [string, () => void][] = [];
+/** A window listener the test removes again in afterEach. */
+function listen(type: string, fn: () => void) {
+  window.addEventListener(type, fn);
+  listening.push([type, fn]);
+}
+afterEach(() => {
+  vi.restoreAllMocks();
+  for (const [type, fn] of listening.splice(0)) window.removeEventListener(type, fn);
+});
 
 /** The system's colour scheme, as matchMedia reports it; set() changes it and tells the listeners. */
 function systemScheme(dark: boolean) {
@@ -124,7 +133,7 @@ describe("theme switch", () => {
   it("fires the web-theme event on a change", () => {
     mountThemeSwitch(host);
     const seen: string[] = [];
-    window.addEventListener("web-theme", () => seen.push(document.documentElement.getAttribute("data-theme") ?? "system"));
+    listen("web-theme", () => seen.push(document.documentElement.getAttribute("data-theme") ?? "system"));
     button("dark").click();
     button("light").click();
     expect(seen).toEqual(["dark", "light"]);
@@ -132,8 +141,8 @@ describe("theme switch", () => {
 
   it("fires the old shell-theme event too, for listeners that predate the base", () => {
     const heard: string[] = [];
-    window.addEventListener("shell-theme", () => heard.push("old"));
-    window.addEventListener("web-theme", () => heard.push("new"));
+    listen("shell-theme", () => heard.push("old"));
+    listen("web-theme", () => heard.push("new"));
     mountThemeSwitch(host).querySelector<HTMLButtonElement>('[data-theme="dark"]')!.click();
     expect(heard).toEqual(["new", "old"]);
   });
