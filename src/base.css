@@ -1,0 +1,92 @@
+/* SPDX-License-Identifier: MIT
+   Copyright © 2026 SwissMicros GmbH
+   The base styles of the SwissMicros web apps: tokens (light, dark by the OS, dark when forced), the page base, the
+   bar (logo, name, nav, controls, switches), the language picker and the theme switch. Ported from the calculator web
+   shell (src/shell.css). An app loads this first and its own stylesheet after it: it may override any token
+   (--accent, say) and adds the rest of its page. */
+
+/* ---- tokens: light by default, dark by the OS unless light is forced, dark when forced ---- */
+:root {
+  color-scheme: light;
+  --page: #e9e6df; --text: #1f1f1f; --muted: #66625a; --panel: #f6f4ef; --line: #cfcac0; --chip: #e2ded5; --accent: #2f6db5;
+  --ok: #2e7d32; --bad: #c62828; --amber: #b26a00;
+  --bar-h: 47px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; --page: #141517; --text: #e8e8e8; --muted: #9a978f; --panel: #1d1f22; --line: #3a3c40; --chip: #2a2c30; --accent: #6aa5ec;
+    --ok: #6fcf74; --bad: #ff6b6b; --amber: #f0a637; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --page: #141517; --text: #e8e8e8; --muted: #9a978f; --panel: #1d1f22; --line: #3a3c40; --chip: #2a2c30; --accent: #6aa5ec;
+  --ok: #6fcf74; --bad: #ff6b6b; --amber: #f0a637; }
+
+/* ---- base ---- */
+* { box-sizing: border-box; }
+/* clip, not hidden: hidden would make body a scroll container and unstick the bar and the pane */
+html, body { overflow-x: clip; }
+html { scroll-padding-top: var(--bar-h); }
+body { margin: 0; background: var(--page); color: var(--text); font: 14px/1.4 system-ui, sans-serif; }
+[hidden] { display: none !important; }
+.spacer { flex: 1; }
+.btn { font: inherit; padding: 3px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; }
+.btn.small { padding: 1px 8px; font-size: 12px; }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.scroll-x { overflow-x: auto; max-width: 100%; }
+/* opt-in text inputs, textareas and selects */
+.field { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+.field:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---- the bar: the logo and the app's name, its nav, then its controls and the switches ---- */
+.topbar, .site-footer { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.topbar { position: sticky; top: 0; z-index: 40; display: flex; flex-wrap: wrap; align-items: center;
+  gap: 6px 16px; padding-top: max(7px, env(safe-area-inset-top, 0px)); padding-bottom: 7px; background: var(--page); border-bottom: 1px solid var(--line); }
+.site-brand { --logo-h: 22px; flex: none; display: flex; align-items: center; gap: calc(var(--logo-h) * 0.45); color: var(--text); }
+.site-logo { height: var(--logo-h); width: auto; display: block; }
+/* an app's lettering (HeaderOptions.nameSvg): its viewBox the cap height, which this puts on the logo's M */
+.site-brand > svg:not(.site-logo) { height: calc(var(--logo-h) * 8.16 / 8.44); width: auto; flex: none; display: block; }
+/* round letters dip a little below the cap height (the 3, 5, 8): an inline svg would clip them at its box */
+.site-brand > svg { overflow: visible; }
+.site-model-name { font: 700 calc(var(--logo-h) * 0.9)/1 system-ui, sans-serif; letter-spacing: 0.02em; }
+.bar-nav { display: flex; gap: 2px 14px; flex-wrap: wrap; flex: 0 1 auto; align-items: center; }
+.bar-controls { flex: none; display: flex; align-items: center; gap: 10px; }
+.bar-switches { flex: none; display: flex; gap: 10px; align-items: center; }
+
+/* the language picker */
+.lang-picker { flex: none; height: 30px; padding: 0 6px; background: var(--chip); color: var(--text); border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 13px; }
+.lang-picker:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* the theme switch */
+.theme-switch { flex: none; display: flex; gap: 2px; padding: 2px; background: var(--chip); border: 1px solid var(--line); border-radius: 8px; }
+.theme-switch button { display: flex; align-items: center; justify-content: center; width: 28px; height: 24px; padding: 0;
+  color: var(--muted); background: none; border: 0; border-radius: 6px; cursor: pointer; }
+.theme-switch button:hover { color: var(--text); }
+.theme-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.theme-switch button[aria-pressed="true"] { color: var(--text); background: var(--panel); box-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
+
+/* a middling window (a tablet upright): the bar still on one row, its gaps and the logo smaller */
+@media (min-width: 600px) and (max-width: 899.98px) {
+  .topbar { gap: 6px 10px; }
+  .site-brand { --logo-h: 18px; }
+  .bar-nav { gap: 2px 10px; }
+  .bar-controls { gap: 6px; }
+}
+
+/* a narrow window: a two-row bar: the logo (smaller) and the app's controls on the first row, the nav and the
+   switches on the second; too narrow for that, the rows wrap further, never wider */
+@media (max-width: 599.98px) {
+  .topbar { gap: 6px 8px; padding-top: max(6px, env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+  .topbar .spacer { display: none; }
+  .site-brand { --logo-h: 16px; }
+  .bar-controls { order: 1; margin-left: auto; gap: 6px; }
+  .bar-nav { order: 2; gap: 2px 10px; }
+  .bar-switches { order: 3; margin-left: auto; }
+}
+
+/* a short window (a landscape phone): every px of height is the app's, so the bar stays one tight row */
+@media (max-height: 560px) {
+  .topbar { flex-wrap: nowrap; gap: 6px 10px; padding-top: max(3px, env(safe-area-inset-top, 0px)); padding-bottom: 3px; }
+  .site-brand { --logo-h: 15px; }
+  .bar-nav { flex-wrap: nowrap; gap: 2px 10px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .bar-controls { gap: 6px; }
+  .theme-switch button { width: 24px; height: 22px; }
+}
