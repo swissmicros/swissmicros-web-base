@@ -1,0 +1,10 @@
+{
+  // The base's browser code, as a consumer's bundler sees it. Imports carry explicit .js extensions, which both
+  // NodeNext and Bundler resolution accept.
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "strict": true, "noEmit": true, "skipLibCheck": true, "resolveJsonModule": true, "types": []
+  },
+  "include": ["."]
+}

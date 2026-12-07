@@ -1,0 +1,10 @@
+{
+  // Node-side code: the tests. The browser code has its own (src/tsconfig.json).
+  "compilerOptions": {
+    "target": "ES2023", "module": "NodeNext", "moduleResolution": "NodeNext",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "strict": true, "noEmit": true, "resolveJsonModule": true, "skipLibCheck": true, "esModuleInterop": true,
+    "types": ["node"]
+  },
+  "include": ["test", "vitest.config.ts"]
+}
