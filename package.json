@@ -12,6 +12,10 @@
   },
   "scripts": {
     "test": "vitest run",
+    "demo:build": "tsx tools/build-demo.ts",
+    "demo:serve": "tsx tools/build-demo.ts && tsx tools/serve.ts demo/dist 8091",
+    "screens": "tsx tools/build-demo.ts && vitest run -c vitest.browser.config.ts",
+    "screens:update": "tsx tools/build-demo.ts && UPDATE_SCREENS=1 vitest run -c vitest.browser.config.ts",
     "typecheck": "tsc -p tsconfig.json && tsc -p src/tsconfig.json"
   },
   "devDependencies": {

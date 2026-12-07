@@ -6,5 +6,5 @@
     "strict": true, "noEmit": true, "resolveJsonModule": true, "skipLibCheck": true, "esModuleInterop": true,
     "types": ["node"]
   },
-  "include": ["test", "vitest.config.ts"]
+  "include": ["test", "tools", "demo", "vitest.config.ts", "vitest.browser.config.ts"]
 }
