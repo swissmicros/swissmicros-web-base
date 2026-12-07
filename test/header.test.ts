@@ -52,11 +52,23 @@ describe('createHeader', () => {
     expect([...h.switches.children].map((c) => c.className)).toEqual(['theme-switch']);
   });
 
+  it('passes beforeLangChange to the picker: false keeps the language', async () => {
+    const before = vi.fn(() => false);
+    const h = createHeader({ name: 'X', themeKey: 'th', beforeLangChange: before });
+    const sel = h.switches.querySelector<HTMLSelectElement>('.lang-picker')!;
+    sel.value = 'de';
+    sel.dispatchEvent(new Event('change'));
+    await new Promise<void>((r) => setTimeout(r, 0));
+    expect(before).toHaveBeenCalledOnce();
+    expect(sel.value).toBe('en');
+    expect(localStorage.getItem('web-lang')).toBeNull();
+  });
+
   it('works with site data blocked', () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('blocked'); });
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('blocked'); });
     const h = createHeader({ name: 'X', themeKey: 'th' });
-    const dark = [...h.switches.querySelectorAll('button')].find((b) => /dark/i.test(b.getAttribute('aria-label') ?? b.title ?? ''));
+    const dark = h.switches.querySelector<HTMLButtonElement>('button[data-theme="dark"]');
     expect(dark).toBeTruthy();
     dark!.click();
     expect(document.documentElement.dataset.theme).toBe('dark');
