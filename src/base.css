@@ -90,3 +90,8 @@ body { margin: 0; background: var(--page); color: var(--text); font: 14px/1.4 sy
   .bar-controls { gap: 6px; }
   .theme-switch button { width: 24px; height: 22px; }
 }
+
+.site-footer { color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-top: 12px; padding-bottom: 12px; }
+.site-footer p { margin: 2px 0; }
+.site-footer a { color: inherit; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
