@@ -12,6 +12,7 @@ New:
 
 - `createHeader`: the bar (logo, name or the app's `nameSvg`, nav, controls, language picker, theme switch).
 - `createFooter`: two lines, the copyright with name and version, then swissmicros.com and the source link.
+- `.bar-nav a`: link styles for the bar's nav (muted, the current one, `aria-current="page"` or `aria-selected`, underlined; focus ring).
 - `.field`: inputs and textareas in the tokens.
 - `registerCatalogues`: a library adds its strings to the lookup.
 - `beforeChange` on the language picker (and `beforeLangChange` on the header): asked before a language change.

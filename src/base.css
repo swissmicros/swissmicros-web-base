@@ -48,6 +48,9 @@ body { margin: 0; background: var(--page); color: var(--text); font: 14px/1.4 sy
 .site-brand > svg { overflow: visible; }
 .site-model-name { font: 700 calc(var(--logo-h) * 0.9)/1 system-ui, sans-serif; letter-spacing: 0.02em; }
 .bar-nav { display: flex; gap: 2px 14px; flex-wrap: wrap; flex: 0 1 auto; align-items: center; }
+.bar-nav a { flex-shrink: 0; white-space: nowrap; color: var(--muted); text-decoration: none; padding: 4px 2px; border-bottom: 2px solid transparent; }
+.bar-nav a[aria-selected="true"], .bar-nav a[aria-current="page"] { color: var(--text); border-bottom-color: currentColor; }
+.bar-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .bar-controls { flex: none; display: flex; align-items: center; gap: 10px; }
 .bar-switches { flex: none; display: flex; gap: 10px; align-items: center; }
 

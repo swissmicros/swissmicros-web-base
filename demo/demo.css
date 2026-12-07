@@ -6,5 +6,3 @@ main { flex: 1; width: 100%; max-width: 720px; box-sizing: border-box; margin: 0
 main h1 { font-size: 22px; margin: 8px 0; }
 main .field { display: block; width: 100%; box-sizing: border-box; margin: 8px 0; }
 main .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
-.bar-nav a { color: var(--text); text-decoration: none; padding: 4px 6px; }
-.bar-nav a:hover { text-decoration: underline; }

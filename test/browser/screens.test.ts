@@ -172,6 +172,7 @@ describe.skipIf(!ready)('the demo at every viewport', () => {
 
 describe.skipIf(ready)('the screenshot tests', () => {
   it('need a Chromium and the demo build (npm run screens)', () => {
+    if (process.env.CI && !chrome) throw new Error('no Chromium found (CI must have one)');
     console.warn(chrome ? 'no demo build: npm run screens builds it' : 'no Chromium found: the screenshot tests did not run');
   });
 });

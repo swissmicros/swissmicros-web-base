@@ -17,7 +17,7 @@ import { configureI18n, createHeader, createFooter, t } from './base/src/index.j
 
 configureI18n({ storageKey: 'my-lang', strings: MY_STRINGS });          // before anything calls t()
 const header = createHeader({ name: 'My app', themeKey: 'my-theme' });  // the logo, the name, the switches
-header.nav.append(/* the app's tabs or links */);
+header.nav.append(/* the app's links: styled by base.css; aria-current="page" marks the current one */);
 header.controls.append(/* the app's buttons */);
 const footer = createFooter({ name: 'My app', version: 'v1.0.0', sourceHref: 'https://…' });
 document.body.prepend(header.bar);

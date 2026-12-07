@@ -12,6 +12,7 @@ for (const key of ['demo.home', 'demo.docs']) {
   const a = document.createElement('a');
   a.href = '#';
   a.dataset.i18n = key;
+  if (key === 'demo.home') a.setAttribute('aria-current', 'page');
   header.nav.append(a);
 }
 const action = document.createElement('button');

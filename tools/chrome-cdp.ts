@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright © 2026 SwissMicros GmbH
-// Ported from dm35-firmware tools/chrome-cdp.ts (4765c15).
-// A headless Chromium session over the DevTools protocol (Node's WebSocket), for the screenshot tests and tools/screens.ts:
+// Copied from swissmicros-calc-web tools/chrome-cdp.ts, ported there from dm35-firmware tools/chrome-cdp.ts (4765c15).
+// A headless Chromium session over the DevTools protocol (Node's WebSocket), for the screenshot tests:
 // Chromium is $CHROME, else google-chrome / google-chrome-stable / chromium on PATH, else the newest Playwright
 // Chromium in ~/.cache/ms-playwright. It is spawned detached (its own process group) with a temporary profile and
 // a port Chromium picks itself (--remote-debugging-port=0, read from DevToolsActivePort), and the whole group is
@@ -58,7 +58,7 @@ export async function withChrome<T>(tag: string, fn: (send: Send) => Promise<T>,
 }
 
 async function launchOnce<T>(tag: string, fn: (send: Send) => Promise<T>, chrome: string): Promise<T> {
-  const prof = mkdtempSync(join(tmpdir(), 'shell-cdp-chrome-'));
+  const prof = mkdtempSync(join(tmpdir(), 'web-base-cdp-chrome-'));
   const p = spawn(chrome, ['--headless=new', '--no-sandbox', '--hide-scrollbars', '--allow-file-access-from-files',
     '--remote-debugging-port=0', `--user-data-dir=${prof}`, 'about:blank'], { stdio: 'ignore', detached: true });
   try {

@@ -4,7 +4,7 @@
 // tsx tools/serve.ts <dir> [port]. serveDir is what the screenshot tests use.
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
-import { extname, join, normalize, resolve } from 'node:path';
+import { extname, join, normalize, resolve, sep } from 'node:path';
 
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml',
@@ -17,7 +17,7 @@ export async function serveDir(dir: string, port = 0): Promise<{ server: Server;
   const server = createServer((req, res) => {
     const path = normalize(decodeURIComponent((req.url ?? '/').split('?')[0]!)).replace(/^\/+/, '');
     let file = join(base, path);
-    if (!file.startsWith(base)) { res.writeHead(403).end(); return; }
+    if (!(file === base || file.startsWith(base + sep))) { res.writeHead(403).end(); return; }
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
     if (!existsSync(file)) { res.writeHead(404).end(); return; }
     res.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
@@ -29,7 +29,7 @@ export async function serveDir(dir: string, port = 0): Promise<{ server: Server;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const [dir = 'demo/dist', port = '8090'] = process.argv.slice(2);
+  const [dir = 'demo/dist', port = '8091'] = process.argv.slice(2);
   const { url } = await serveDir(dir, Number(port));
   console.log(`serving ${dir} at ${url}`);
 }
