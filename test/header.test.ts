@@ -41,6 +41,18 @@ describe('createHeader', () => {
     expect(b.brand.querySelector('.site-model-name')?.textContent).toBe('X');
   });
 
+  it('nameSvg without a label is named by name; its own label is kept', () => {
+    const a = createHeader({ name: 'Decoder', nameSvg: '<svg id="l" viewBox="0 0 10 8"><path d="M0 0"/></svg>', themeKey: 'th' });
+    const s = a.brand.querySelector('#l')!;
+    expect(s.getAttribute('role')).toBe('img');
+    expect(s.getAttribute('aria-label')).toBe('Decoder');
+    const b = createHeader({ name: 'Decoder', nameSvg: '<svg id="m" aria-label="Own"><path d="M0 0"/></svg>', themeKey: 'th' });
+    expect(b.brand.querySelector('#m')!.getAttribute('aria-label')).toBe('Own');
+    expect(b.brand.querySelector('#m')!.hasAttribute('role')).toBe(false);
+    const c = createHeader({ name: 'Decoder', nameSvg: '<svg id="n" aria-labelledby="t"><title id="t">T</title></svg>', themeKey: 'th' });
+    expect(c.brand.querySelector('#n')!.hasAttribute('aria-label')).toBe(false);
+  });
+
   it('the switches: a language picker then the theme switch', () => {
     const h = createHeader({ name: 'X', themeKey: 'th' });
     expect([...h.switches.children].map((c) => c.className)).toEqual(['lang-picker', 'theme-switch']);

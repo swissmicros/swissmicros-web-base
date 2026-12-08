@@ -20,7 +20,7 @@ export type Catalogues = Record<Lang, Catalogue>;
 export const BASE_STRINGS: Catalogues = { en, de, fr };
 export const LANG_LABEL: Record<string, string> = { en: 'English', de: 'Deutsch', fr: 'Français' };
 
-interface I18nState { langs: readonly Lang[]; strings: Catalogues; extra: Catalogues[]; storageKey: string; lang?: Lang }
+interface I18nState { langs: readonly Lang[]; strings: Catalogues; extra: Catalogues[]; storageKey: string; lang?: Lang | undefined }
 const state: I18nState = { langs: ['en', 'de', 'fr'], strings: {}, extra: [], storageKey: 'web-lang' };
 
 /** Sets the languages the app offers, its strings and where the choice is kept; the next t() picks the language. */
@@ -36,10 +36,10 @@ export function registerCatalogues(cats: Catalogues): void {
   if (!state.extra.includes(cats)) state.extra.push(cats);
 }
 
-/** For tests: forgets every registered catalogue. */
+/** @internal For tests only, not for apps: forgets every registered catalogue. */
 export function resetCatalogues(): void { state.extra = []; }
 
-/** For tests: how many catalogues are registered. */
+/** @internal For tests only, not for apps: how many catalogues are registered. */
 export const catalogueCount = (): number => state.extra.length;
 
 /** The languages this page offers. */

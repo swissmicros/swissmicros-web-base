@@ -29,6 +29,14 @@ document.body.append(footer);
   inline): the reader's stored light or dark pick is applied before the first paint.
 - A library with its own strings registers them: `registerCatalogues({ en: {…}, de: {…}, fr: {…} })`. The app's
   strings win, then the libraries', then the base's.
+- The nav: an app with no links removes it (`header.nav.remove()`), or the page has an empty, unnamed nav landmark;
+  an app that uses it gives it an `aria-label`.
+- `--bar-h` (47px in `base.css`) is the bar's height and drives `scroll-padding-top`. A page whose bar can wrap sets
+  `--bar-h` on `<html>` from the bar's measured height (the shell does, in its `layout.ts`).
+- One copy of the base per page: the i18n state (language, strings, catalogues) lives in the module, so a second
+  copy splits it. A calculator model uses the base only through the shell (`web/shell/base`, through the shell's
+  re-exports), never a copy of its own.
+- `resetCatalogues` and `catalogueCount` are `@internal`, for the base's tests; not for apps.
 - `demo/main.ts` is a complete page, about 40 lines.
 
 ## Commands

@@ -9,7 +9,8 @@ import { mountThemeSwitch } from './theme.js';
 export interface HeaderOptions {
   /** The app's name: text in the brand unless nameSvg is given. */
   name: string;
-  /** The app's lettering, inline SVG in currentColor. */
+  /** The app's lettering, inline SVG in currentColor. Without its own aria-label or aria-labelledby it gets
+   *  role="img" and aria-label=name. */
   nameSvg?: string;
   /** Default SWISSMICROS_LOGO; false for none. */
   logo?: string | false;
@@ -24,7 +25,7 @@ export interface Header {
   bar: HTMLElement;
   /** .site-brand: the logo, then the name. */
   brand: HTMLElement;
-  /** <nav class="bar-nav">: the app's tabs or links; empty. The app sets its id and aria-label. */
+  /** <nav class="bar-nav">: the app's tabs or links; empty. The app sets its id and aria-label, or removes it when it has no links. */
   nav: HTMLElement;
   /** .bar-controls: the app's buttons; empty. */
   controls: HTMLElement;
@@ -43,8 +44,15 @@ export function createHeader(o: HeaderOptions, doc: Document = document): Header
   const bar = el(doc, 'header', 'topbar');
   const brand = el(doc, 'div', 'site-brand');
   if (o.logo !== false) brand.insertAdjacentHTML('beforeend', o.logo ?? SWISSMICROS_LOGO);
-  if (o.nameSvg) brand.insertAdjacentHTML('beforeend', o.nameSvg);
-  else {
+  if (o.nameSvg) {
+    brand.insertAdjacentHTML('beforeend', o.nameSvg);
+    // The lettering is the bar's only name: without its own label it is named by o.name.
+    const svg = brand.lastElementChild;
+    if (svg && !svg.hasAttribute('aria-label') && !svg.hasAttribute('aria-labelledby')) {
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', o.name);
+    }
+  } else {
     const name = el(doc, 'span', 'site-model-name');
     name.textContent = o.name;
     brand.append(name);
@@ -55,7 +63,7 @@ export function createHeader(o: HeaderOptions, doc: Document = document): Header
   const switches = el(doc, 'div', 'bar-switches');
   switches.id = 'theme-host';
   bar.append(brand, nav, spacer, controls, switches);
-  mountLangPicker(switches, { beforeChange: o.beforeLangChange });
+  mountLangPicker(switches, o.beforeLangChange ? { beforeChange: o.beforeLangChange } : {});
   mountThemeSwitch(switches, o.themeKey);
   return { bar, brand, nav, controls, switches };
 }

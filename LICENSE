@@ -22,6 +22,6 @@ SOFTWARE.
 
 ---
 
-Not covered by this licence: the SwissMicros logo (src/logo.ts), © SwissMicros
-GmbH, all rights reserved. It is a trademark; a model app of SwissMicros' may
-show it, anything else needs SwissMicros' permission.
+Not covered by the base's MIT licence: the SwissMicros logo (src/logo.ts),
+© SwissMicros GmbH, all rights reserved. It is a trademark; a SwissMicros web
+app may show it, anything else needs SwissMicros' permission.

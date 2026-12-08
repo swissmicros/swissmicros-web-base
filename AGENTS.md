@@ -42,5 +42,10 @@ Releases are tags `v0.x.y`; `main` follows the latest release. Work happens on a
 | swissmicros-calc-web (the shell) | `base/` (a submodule) | models get the base through the shell: clone with `--recursive` |
 | dm41decoder, dm42decoder | to come | |
 
+One copy of the base per page (its i18n state is module state): a model uses it only through the shell
+(`web/shell/base`, by the shell's re-exports), never a second copy. An app with no nav links removes `header.nav`;
+one that has links gives the nav an `aria-label`. A page whose bar wraps sets `--bar-h` (it drives
+`scroll-padding-top`) from the bar's measured height, as the shell's `layout.ts` does.
+
 An app pins a tag on its default branch. Update: `git -C base fetch --tags && git -C base checkout v0.x.y`, run the
 app's checks, commit the pointer. Read the CHANGELOG entries in between first.

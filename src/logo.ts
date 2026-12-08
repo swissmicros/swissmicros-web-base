@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-SwissMicros-Trademark
-// The SwissMicros logo: © SwissMicros GmbH, all rights reserved. Not covered by the shell's MIT licence (LICENSE).
+// The SwissMicros logo: © SwissMicros GmbH, all rights reserved. Not covered by the base's MIT licence (LICENSE).
 // From dm42 web/index.html (e7ac3bb); the same drawing as the other model sites'.
 
 /** The SwissMicros logo, an inline SVG drawn in currentColor; the menubar's default logo. */

@@ -1,6 +1,6 @@
 {
   "name": "@swissmicros/web-base",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The shared look of the SwissMicros web apps: header, theme and language switches, footer and tokens.",
   "license": "MIT",
   "private": true,
