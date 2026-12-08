@@ -8,6 +8,8 @@ export interface FooterOptions {
   name: string;
   /** A version or a release date, shown as given. */
   version?: string;
+  /** A copyright holder shown before SwissMicros, for an app that SwissMicros publishes but does not own. */
+  holder?: string;
   /** The "Source & licence" link; none when absent. */
   sourceHref?: string;
   /** Default the current year (tests and screenshots pin it). */
@@ -22,7 +24,9 @@ export function createFooter(o: FooterOptions, doc: Document = document): HTMLEl
   footer.className = 'site-footer';
   footer.setAttribute('aria-label', t('footer.label'));
   const p1 = doc.createElement('p');
-  p1.textContent = `© ${o.year ?? new Date().getFullYear()} SwissMicros${SEP}${o.name}${o.version ? SEP + o.version : ''}`;
+  const holder = o.holder ? `${o.holder}, ` : '';
+  const year = o.year ?? new Date().getFullYear();
+  p1.textContent = `© ${year} ${holder}SwissMicros${SEP}${o.name}${o.version ? SEP + o.version : ''}`;
   const p2 = doc.createElement('p');
   const link = (text: string, href: string) => {
     const a = doc.createElement('a');

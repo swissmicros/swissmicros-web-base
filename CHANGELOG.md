@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+New: `FooterOptions.holder`, a copyright holder shown before SwissMicros, for an app that SwissMicros publishes but
+does not own: line 1 reads `© {year} {holder}, SwissMicros · {name} · {version}`. Nothing to change for an app that
+doesn't use it.
+
 ## 0.1.1
 
 Fixes from the review of 0.1.0. Consumers need not change anything.

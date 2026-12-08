@@ -12,7 +12,7 @@ For coding agents (and people) changing the base. Read `README.md` and `demo/` (
   `src/logo.ts` (`LicenseRef-SwissMicros-Trademark`; keep its header as is).
 - **Strings** go in `i18n/en.json`, `de.json` and `fr.json` together (`test/i18n.test.ts` checks the keys). The
   demo's strings are in `demo/strings.ts`, not there.
-- **Footer copy, exactly:** line 1 `© {year} SwissMicros · {name}`, then ` · {version}` when given; line 2 a link
+- **Footer copy, exactly:** line 1 `© {year} SwissMicros · {name}` (`© {year} {holder}, SwissMicros · …` with `holder`), then ` · {version}` when given; line 2 a link
   `swissmicros.com`, then ` · ` and the `footer.source` link when `sourceHref` is given. No Shop link.
 - **Theme:** light and dark only. The system's until the reader picks; then the pick is stored and kept. A
   calculator reader's stored theme and language under the app's own keys keep working.

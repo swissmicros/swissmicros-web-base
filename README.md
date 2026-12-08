@@ -8,7 +8,8 @@ no runtime dependency, no build step: TypeScript source and one stylesheet that 
 
 - [swissmicros-calc-web](https://github.com/swissmicros/swissmicros-calc-web), the calculator shell, at `base/`. The
   models get the base through the shell (clone with `--recursive`).
-- dm41decoder and dm42decoder, to come.
+- [dm42decoder](https://github.com/swissmicros/dm42decoder), at `base/`.
+- dm41decoder, to come.
 
 ## Using it
 

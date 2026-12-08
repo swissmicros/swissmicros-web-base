@@ -29,6 +29,14 @@ describe('createFooter', () => {
     const f = createFooter({ name: 'DM41 Encoder/Decoder', version: '2026-10-08', year: 2026 });
     expect(f.querySelector('p')!.textContent).toBe('© 2026 SwissMicros · DM41 Encoder/Decoder · 2026-10-08');
   });
+  it('holder: © year holder, SwissMicros · name · version', () => {
+    const f = createFooter({ name: 'App', version: '1.0', holder: 'A. Author', year: 2026 }, document);
+    expect(f.querySelector('p')!.textContent).toBe('© 2026 A. Author, SwissMicros · App · 1.0');
+  });
+  it('no holder: line 1 is unchanged', () => {
+    const f = createFooter({ name: 'App', version: '1.0', year: 2026 }, document);
+    expect(f.querySelector('p')!.textContent).toBe('© 2026 SwissMicros · App · 1.0');
+  });
   it('no version: no trailing separator', () => {
     const f = createFooter({ name: 'X', year: 2026 });
     expect(f.querySelector('p')!.textContent).toBe('© 2026 SwissMicros · X');
